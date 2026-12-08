@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Smiley Face</title>
+  <style>
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      place-items: center;
+      background: #f4f7fb;
+      font-family: Arial, sans-serif;
+    }
+
+    canvas {
+      width: min(80vw, 400px);
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="smiley" width="400" height="400" aria-label="A smiling yellow face"></canvas>
+
+  <script>
+    const canvas = document.getElementById("smiley");
+    const context = canvas.getContext("2d");
+
+    if (context) {
+      // Face
+      context.beginPath();
+      context.arc(200, 200, 150, 0, Math.PI * 2);
+      context.fillStyle = "#ffdf42";
+      context.fill();
+      context.lineWidth = 6;
+      context.strokeStyle = "#292929";
+      context.stroke();
+
+      // Eyes
+      context.fillStyle = "#292929";
+      context.beginPath();
+      context.arc(150, 160, 12, 0, Math.PI * 2);
+      context.arc(250, 160, 12, 0, Math.PI * 2);
+      context.fill();
+
+      // Smile
+      context.beginPath();
+      context.arc(200, 190, 75, 0.2, Math.PI - 0.2);
+      context.lineWidth = 8;
+      context.lineCap = "round";
+      context.strokeStyle = "#292929";
+      context.stroke();
+    }
+  </script>
+</body>
+</html>
